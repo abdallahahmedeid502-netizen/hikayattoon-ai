@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cairo: 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-tajawal: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-almarai: 'Almarai', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-cairo);
+  background-color: #030712;
+  color: #f8fafc;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar for studio timelines and galleries */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Tashkeel emphasis */
+.tashkeel-text {
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+/* Soft storybook card glow */
+.storybook-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.storybook-card-highlight {
+  background: linear-gradient(135deg, rgba(56, 30, 90, 0.3) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 8px 32px -8px rgba(168, 85, 247, 0.15);
+}
+
+/* Pulsing animated recording indicator */
+@keyframes studio-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.animate-studio-pulse {
+  animation: studio-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
